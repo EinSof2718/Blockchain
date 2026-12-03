@@ -8,6 +8,7 @@ public class Block {
     private String data;
     private long timeStamp;
     private int nonce;
+    private int difficulty;
 
 
     public Block(String data, String previousHash)
@@ -17,6 +18,17 @@ public class Block {
         this.timeStamp = new Date().getTime();
         this.hash = calculateHash();
     }//Block
+
+    public Block(String hash, String previousHash, String data, long timeStamp, int nonce, int difficult)
+    {
+        this.hash = hash;
+        this.previousHash = previousHash;
+        this.data = data;
+        this.timeStamp = timeStamp;
+        this.nonce = nonce;
+        this.difficulty = difficult;
+    }
+
 
     public String calculateHash() {
         String input = previousHash + Long.toString(timeStamp) + Integer.toString(nonce) + data;
@@ -56,5 +68,7 @@ public class Block {
     public  String getData(){return data;}
     public void setData(String data) {this.data = data;}
     public int getNonce(){return nonce;}
+    public long getTimeStamp(){return timeStamp;}
+    public int getDifficulty() { return difficulty; }
 
 }//Block
