@@ -52,4 +52,9 @@ public class Block {
         System.out.println("Block Mined! : " + hash);
     }//mineBlock
 
+
+    public  String getData(){return data;}
+    public void setData(String data) {this.data = data;}
+    public int getNonce(){return nonce;}
+
 }//Block
